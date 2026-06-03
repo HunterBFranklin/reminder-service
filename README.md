@@ -1,7 +1,11 @@
 # Reminder Microservice
 ## `Owner:` Hunter Franklin
+
 ### Description:
 A microservice that takes a frequency and duration and returns scheduling metadata, such as next due time, overdue status, and expected completion count for a given period. Any application that needs to schedule or surface recurring tasks can call it to offload that logic.
+
+### Use Case: 
+Use in any application that needs to surface recurring events to offload next-due and overdue calculations entirely to the service.
 
 ## Setup
 ```bash
