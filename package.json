@@ -1,0 +1,30 @@
+{
+  "name": "reminder-service",
+  "version": "1.0.0",
+  "description": "A microservice that takes a frequency and duration and returns scheduling metadata, such as next due time, overdue status, and expected completion count for a given period. Any application that needs to schedule or surface recurring tasks can call it to offload that logic.",
+  "main": "reminderClient.js",
+  "scripts": {
+    "test": "jest --forceExit --detectOpenHandles",
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OSU-All-Systems-Go/reminder-service.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/OSU-All-Systems-Go/reminder-service/issues"
+  },
+  "homepage": "https://github.com/OSU-All-Systems-Go/reminder-service#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.2.2"
+  }
+}
