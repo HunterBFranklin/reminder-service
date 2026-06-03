@@ -3,6 +3,48 @@
 ### Description:
 A microservice that takes a frequency and duration and returns scheduling metadata, such as next due time, overdue status, and expected completion count for a given period. Any application that needs to schedule or surface recurring tasks can call it to offload that logic.
 
+## Setup
+```bash
+npm install
+npm test
+node server.js  # port 3002.
+```
+ 
+## `POST /schedule`
+```js
+fetch('http://localhost:3002/schedule', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    frequency: 'daily',
+    start: '2025-06-01T12:00:00Z',
+    // optional:
+    period_start: '2025-06-01T00:00:00Z',
+    period_end:   '2025-06-08T00:00:00Z',
+  })
+});
+// { next_due: '2025-06-04T12:00:00.000Z', expected_count: 7 }
+```
+ 
+Supported frequencies: `hourly`, `daily`, `weekly`, `monthly`, `yearly`, or patterns like `every_2_days`, `every_3_weeks`.
+ 
+Returns `400` with a descriptive message if frequency is missing or malformed.
+ 
+## `GET /schedule/status`
+```js
+fetch('http://localhost:3002/schedule/status?frequency=daily&last_completed=2025-06-01T12:00:00Z');
+// { overdue: true, next_due: '2025-06-02T12:00:00.000Z', checked_at: '...' }
+```
+ 
+Responds within 200ms for any valid request.
+ 
+| Field | Type | Description |
+|---|---|---|
+| `next_due` | `string` | Next due datetime (ISO 8601) |
+| `expected_count` | `number` | Expected completions in the given period |
+| `overdue` | `boolean` | Whether the next due time has passed |
+| `checked_at` | `string` | Server timestamp of the status check |
+
 ### User Stories / Func. Requirements / Quality Attributes / Non-Func. Requirements:
 
 **`User Story #1:`** Get Next Due Time
