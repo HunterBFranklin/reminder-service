@@ -7,6 +7,15 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 
+// Log every incoming request and response status.
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`[reminder-service] ${req.method} ${req.url} → ${res.statusCode} (${Date.now() - start}ms)`);
+  });
+  next();
+});
+
 // Named frequency → milliseconds.
 const FREQUENCY_MS = {
   hourly:  60 * 60 * 1000,
